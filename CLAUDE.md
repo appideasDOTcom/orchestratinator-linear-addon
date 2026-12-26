@@ -12,17 +12,21 @@ Keep it current in the same pass as the change that makes it untrue.
   Linear at once. `coordinator-2` leads, and passes on the operator's answers.
 - **A sign-in, not a connector**, to `https://mcp.linear.app/mcp`. `docs/design.md`
   has why, and what is open.
-- **`addon/` is 1.2.0**, submission 5, the number the operator chose for the list. The
-  run in the app was on 0.1.1; since then only the number, `shared_floors` and the
-  README's paragraph on guests changed. It is held to the server's own tool list
+- **`addon/` is 1.2.0**, submission 6, the number the operator chose for the list. The
+  run in the app was on 0.1.1; since then the number, `shared_floors`, `CreateIssue`
+  asking when given a template, and the README's words on guests, templates and
+  notifications changed. It is held to the server's own tool list
   (`.captures/tools-list-2026-12-26.json`). Linear renamed all its tools in December
   2026, so older lists on the web are wrong.
-- **Ready for QA, and not on the public list yet.** The list's review passed
-  submission 5, and that archive (`f5af486f…`) is the one to be listed: **don't repack
-  it, and change nothing in `addon/` unless QA asks.** QA comes first, then the
-  operator's go for the pull request (`change-and-release`). Once listed, 1.2.0 never changes, its README
+- **Passed QA and the list's review, and not on the public list yet.** QA's report is
+  `docs/qa-audit-2026-12-26.md`. Submission 6 (`e8088652…`) is the archive both
+  passed and the one to be listed: **don't repack it, and change nothing in `addon/`
+  unless QA asks.** Next is the operator's go for the pull request
+  (`change-and-release`). Once listed, 1.2.0 never changes, its README
   included.
-- **The round's sign-in to Linear is ended.** Another real call needs a new one.
+- **The round's sign-in to Linear is ended.** Another real call needs a new one. The
+  prompt for a new issue from a template (`docs/testing.md`, step 16c) is to be seen in
+  a signed-in sitting before app 0.20 ships (`appideas-qa`).
 - **The test items still in Linear** are listed in `docs/testing.md`. The operator
   deletes them after the listing.
 
@@ -131,7 +135,7 @@ moves: read it with `get_contract` when the work starts, and don't copy it here.
 |---|---|
 | Rulings about this tree, with their why | This file |
 | Tooling mechanics, once they work | `.claude/skills/<name>/SKILL.md` |
-| Recorded decisions, test results, instruction for people | `docs/` (stale ones move to `docs/retired/`) |
+| Recorded decisions, test results, QA's audit, instruction for people | `docs/` (stale ones move to `docs/retired/`) |
 | The add-on itself, one folder with no version in its name | `addon/` |
 | Scratch copies, and files that can't be public | `.scratch/` and `.captures/`, ignored by git. Only `.captures/` is to be kept |
 

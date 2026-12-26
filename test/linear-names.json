@@ -19,9 +19,9 @@
       "name": "CreateIssue",
       "writes": true,
       "required": ["title"],
-      "asks": ["sharedWith", "delegate", "releases", "customerRequest", "synced"],
-      "why": "sharedWith: changes who can see the issue. delegate: hands the issue to an agent of the workspace, which starts work of its own. releases, customerRequest: change records other than the issue. synced: the server does not say what it does; by its name, it copies the issue outside Linear. assignee and a mention in the description run, and can start an agent inside Linear: the README says so.",
-      "runs": ["title", "description", "team", "priority", "estimate", "dueDate", "project", "milestone", "cycle", "links", "parent", "labels", "relationships", "state", "assignee", "subscribers", "template", "formFieldValues", "slaBreachDate", "slaType"]
+      "asks": ["sharedWith", "delegate", "releases", "customerRequest", "synced", "template"],
+      "why": "sharedWith: changes who can see the issue. delegate: hands the issue to an agent of the workspace, which starts work of its own. releases, customerRequest: change records other than the issue. synced: the server does not say what it does; by its name, it copies the issue outside Linear. template: Linear's page on templates lists a delegated agent and a team among the properties a template can set, so it could do what delegate asks for. formFieldValues: fills in a form template, which has asked already. assignee, subscribers and a mention can notify people. assignee and a mention in the description run, and can start an agent inside Linear: the README says so.",
+      "runs": ["title", "description", "team", "priority", "estimate", "dueDate", "project", "milestone", "cycle", "links", "parent", "labels", "relationships", "state", "assignee", "subscribers", "formFieldValues", "slaBreachDate", "slaType"]
     },
     {
       "name": "UpdateIssue",

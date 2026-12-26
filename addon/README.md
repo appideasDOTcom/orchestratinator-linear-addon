@@ -23,7 +23,7 @@ When you add Linear from the public list, agents on the floors you choose find a
 
 - change a comment that is already there
 - move an issue to another team, or change who it is shared with
-- apply a template to an issue that is already there, or snooze an issue in triage
+- file an issue from a template, apply one to an issue that is already there, or snooze an issue in triage
 - delegate an issue to an agent that works inside Linear
 - add an issue to a release or a customer request
 - start or stop copying an issue's comments to Slack
@@ -36,6 +36,7 @@ Without asking, an agent can also:
 - **Close, cancel or reassign an issue.** You can set it back.
 - **Change how two issues are related.** A new relation replaces the one those two issues had, so "related to" can take the place of "blocked by".
 - **Set another agent to work.** An agent that works inside Linear can start when a comment or a description mentions it, or when an issue is assigned to it.
+- **Notify people.** Linear can send notifications about an issue to whoever filed it and anyone else subscribed to it, and to anyone an agent assigns it to or mentions in it. An agent can subscribe people too.
 - **Post where others see it.** Linear can copy comments to GitHub or Slack. A comment an agent posts in such a thread, or on a pull request, shows up there too. A pull request in a public repository can be read by anyone.
 
 If you add Linear from a zip or a folder, none of this applies: your agents ask as they do for any other tool.

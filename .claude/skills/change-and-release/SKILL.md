@@ -5,7 +5,7 @@ description: Change the Linear add-on after it was submitted, and take it to the
 
 # Changing and releasing the Linear add-on
 
-The change, the checks and the sending were done five times on 2026-12-26. **The
+The change, the checks and the sending were done six times on 2026-12-26. **The
 listing has not been done for Linear**: that part is Jira's experience.
 
 ## May it change?
@@ -26,7 +26,7 @@ listing has not been done for Linear**: that part is Jira's experience.
 | The version | `addon/addon.json`, `package.json`, and two places in `package-lock.json` |
 | Anything in `addon/` | A row in the results table of `docs/testing.md`, and State in `CLAUDE.md` |
 
-`UpdateIssue` has no room left in `unless` (8 of 8). A README sentence says only what
+`UpdateIssue` has no room left in `unless` (8 of 8), `CreateIssue` has two. A README sentence says only what
 was seen, or what Linear's own page says. `appideas-designer` reads its wording.
 
 ## The checks, in order
@@ -39,13 +39,13 @@ npm test
 npm run lint
 node test/check-names.mjs addon test/linear-names.json .captures/tools-list-2026-12-26.json
 npm run test:breakages
-sh scripts/make-submission.sh <the next number> .scratch/list-main
+sh scripts/make-submission.sh <the next number>
 ```
 
 - Good looks like: 0 fail; no lint output; "25 tools. Nothing wrong."; every breakage
   red; then two sums and what differs from the submission before.
-- Make `.scratch/list-main` first, as `addon-kit` says. Without that path the script uses
-  the checkout beside this repo, whatever branch it is on.
+- The script takes the list's tools from `origin/main` of the checkout beside this repo,
+  as last fetched, whatever branch is checked out. It says which commit.
 - Take the Mac's run slot before `test:breakages` (`channel-check`).
 - **`.captures/` is not in git.** In another checkout the tool list and the older
   submissions are missing. Ask `coordinator-2` for a list; don't call the names

@@ -33,6 +33,7 @@ const breakages = {
     ['"delegate", ', ''],
     ['"team", ', ''],
     ['"template", ', ''],
+    [', "template"]', ']'],
     ['"snoozedUntil", ', ''],
     [', "shouldUnsyncSlackThread"', ''],
     ['{ "tool": "PostComment", "unless": ["addToReview"] }', '"PostComment"'],
@@ -51,6 +52,8 @@ const breakages = {
     ['- **Change how two issues are related.**', '- **Relate issues.**'],
     [' A pull request in a public repository can be read by anyone.', ''],
     ['- **Post where others see it.**', '- **Post.**'],
+    ['- **Notify people.**', '- **People.**'],
+    ['- file an issue from a template, apply one', '- apply one'],
     ['- **Read anything you can read in Linear.**', '- **Read issues.**'],
     ['- add an issue to a release or a customer request\n', ''],
     ['The old title can be lost.', ''],
@@ -82,6 +85,9 @@ const breakages = {
   'scripts/make-submission.sh': [SCRIPTS, [
     ['\'\' | 0* | *[!0-9]*)', '\'\')'],
     ['0* | ', ''],
+    ['archive origin/main', 'archive HEAD'],
+    ['if [ -e "$list/.git" ] && main=$(', 'if false && main=$('],
+    ['if [ -e "$list/.git" ] && main=$(', 'if main=$('],
   ]],
 };
 

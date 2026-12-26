@@ -26,7 +26,16 @@ bundle="$out/$id-$version-submission-$number.tgz"
 
 rm -rf "$copy"
 mkdir -p "$copy" "$out"
-rsync -a --exclude .git "$list/" "$copy/"
+# The public list is origin/main. The files in the checkout may be an older branch,
+# whose tools refuse a good add-on. A folder that is no checkout is taken as it is:
+# asked there, git can answer for a repository around it, such as this one.
+if [ -e "$list/.git" ] && main=$(git -C "$list" rev-parse --short --verify --quiet origin/main 2>/dev/null); then
+  git -C "$list" archive origin/main | tar x -C "$copy"
+  echo "The list's tools: origin/main, $main, as last fetched"
+else
+  rsync -a --exclude .git "$list/" "$copy/"
+  echo "The list's tools: the files in $list"
+fi
 
 cd "$copy"
 node tools/validate.mjs "$root/addon"

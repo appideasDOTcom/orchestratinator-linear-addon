@@ -63,7 +63,7 @@
       "ListDocuments",
       "ExtractImages",
       "ReadFile",
-      { "tool": "CreateIssue", "unless": ["sharedWith", "delegate", "releases", "customerRequest", "synced"] },
+      { "tool": "CreateIssue", "unless": ["sharedWith", "delegate", "releases", "customerRequest", "synced", "template"] },
       { "tool": "UpdateIssue", "unless": ["sharedWith", "delegate", "releases", "team", "template", "snoozedUntil", "shouldSyncSlackThread", "shouldUnsyncSlackThread"] },
       { "tool": "PostComment", "unless": ["addToReview"] }
     ]

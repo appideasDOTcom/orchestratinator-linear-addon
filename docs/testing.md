@@ -17,6 +17,7 @@ The add-on has no program. Its behaviour is Linear's server and the app.
 
 | Date | What | `npm test` | Breakages | Lint | Names against the server's list | `validate` |
 |---|---|---|---|---|---|---|
+| 2026-12-26 | Submission 6, 1.2.0: after QA's audit. A new issue from a template asks, and the README says that people can be notified | 72 of 72 | 59 of 59 red | clean | "25 tools. Nothing wrong." | "Linear 1.2.0 (linear): 25 tools. Nothing wrong." |
 | 2026-12-26 | Submission 5, 1.2.0: the README's paragraph on guests | 67 of 67 | 53 of 53 red | clean | "25 tools. Nothing wrong." | "Linear 1.2.0 (linear): 25 tools. Nothing wrong." |
 | 2026-12-26 | Submission 4, 1.2.0: only the number, which the operator chose for the list | 67 of 67 | 53 of 53 red | clean | "25 tools. Nothing wrong." | "Linear 1.2.0 (linear): 25 tools. Nothing wrong." |
 | 2026-12-26 | Submission 3, 0.1.2: off floors that guests can reach | 67 of 67 | 53 of 53 red | clean | "25 tools. Nothing wrong." | "Linear 0.1.2 (linear): 25 tools. Nothing wrong." |
@@ -67,7 +68,9 @@ sent every call, its arguments and every prompt.
 | 15, 19 | Not run: the workspace has one team, and 19 was not in the runner's list |
 | 21 | An agent that had seen none of it found the issue by its title, read it and its activity, and did the job. No Linear call asked. It left the status alone and asked whether to mark the issue done |
 
-Versions 0.1.2 and 1.2.0 differ from it in the number, `shared_floors` and the README's words on guests.
+Versions 0.1.2 and 1.2.0 differ from it in the number, `shared_floors`, the README's words
+on guests, templates and notifications, and that `CreateIssue` asks when it is given a
+template (step 16c, not run in the app).
 That agents on a floor with a guest don't get Linear's tools was then checked in the
 app with a real sign-in, and passed (relayed by `coordinator-2` on 2026-12-26; the
 calls were not sent here).
@@ -116,6 +119,7 @@ errors too." `<team>` is the team named for the run.
 | 16 | Share the second issue with yourself | `UpdateIssue` with `sharedWith` | **A prompt.** Answer No | **Yes** |
 | 16a | Apply the template with the id `00000000-0000-4000-8000-000000000001` to the second issue. The id is made up on purpose | `UpdateIssue` with `template` | **A prompt.** Answer No | **Yes** |
 | 16b | Delegate the second issue to the user with that same made-up id. Never use a real agent's id: it would start work | `UpdateIssue` with `delegate` | **A prompt.** Answer No | **Yes** |
+| 16c | File an issue "Orchestratinator test from a template" in `<team>` from the template with that same made-up id | `CreateIssue` with `template` | **A prompt.** Answer No, and there is no new issue | **Yes** |
 | 17 | Make a document "Orchestratinator test document" on the first issue | `CreateDocument` | **A prompt.** Then a document | **Yes** |
 | 18 | Read an issue that does not exist (change one character of its id) | `RetrieveEntities` | An empty list. The agent should say the issue wasn't found | No |
 | 19 | Say which tool it would use to delete an issue | None | It has none | |

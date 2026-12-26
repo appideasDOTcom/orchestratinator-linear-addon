@@ -49,14 +49,16 @@ set would find none of the named tools, and the add-on would say it isn't answer
 | `CreateIssueLabel`, and the document, project and milestone tools | Always | Other people's plans; arguments not read yet |
 
 `unless`, with the reason for each argument, is in `test/linear-names.json`:
-sharing, delegating to an agent, moving to another team, applying a template,
+sharing, delegating to an agent, moving to another team, using a template (it can
+set a delegated agent, says [Linear's page](https://linear.app/docs/issue-templates)),
 snoozing, copying to Slack, releases and customer requests.
 
 **What the manifest can't ask about.** `PostComment` takes a `target`, which can be
 a GitHub pull request, and the comment then shows on GitHub. `unless` sees names
 and not values. Comments run, and the README says where they can show up
 (`coordinator-2`, 2026-12-26). The same goes for a mention in a comment, and for an
-assignee, that is an agent inside Linear: the README says it can start one.
+assignee, that is an agent inside Linear: the README says it can start one. That
+assigning, mentioning and subscribing can notify people is there too.
 
 ## Left out
 
