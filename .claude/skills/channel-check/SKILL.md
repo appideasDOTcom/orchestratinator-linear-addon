@@ -14,7 +14,7 @@ marked (relayed) comes from the Jira and Trello agents' notes on the same channe
    overrides this seat without an error. Its answer lists every agent, so it is long.
 2. `list_tasks` with `status: "open"`. Look for this agent's name in the whole list.
 3. `poll_messages` with `since` set to the last returned cursor. In a new session,
-   start from the last one noted here: **20478**. Update the number when you finish.
+   start from the last one noted here: **20503**. Update the number when you finish.
 4. `set_status` with a detail line (200 characters at most) when your state changes.
 5. In the chat reply, echo the id of anything sent, opened, claimed or completed,
    and what arrived for this agent.
@@ -34,7 +34,9 @@ seconds with `/loop`, and "stop loop" means end that.
 
 ## Sending
 
-- Leave out `to` and name the recipient in the first line. Say only what they need.
+- Outside a meeting room, leave out `to` and name the recipient in the first line. In a
+  room, set `to` when the message is for one agent, and answer only when asked or needed
+  (the operator, 2026-12-26). Say only what they need.
 - **Don't message everybody when you need nothing from anybody** (the operator,
   2026-12-26). No status, and nothing that ends in "no answer needed".
 - An ask is `open_task`, not a message.
@@ -58,5 +60,7 @@ Many agents work on one Mac, so one heavy run goes at a time. Seen on 2026-12-26
 - Before one, poll for somebody else's "TAKING" with no "RELEASED" after it, and wait
   for that. Then send, with no `to`: "orchestratinator-linear-addon: TAKING the Mac's
   run slot, about 1 minute: <what>. I post RELEASED." Send RELEASED when it ends.
+- A slot can be taken for later, after somebody else's. Say from when until when. Poll
+  again before waiting it out: slots are often released early.
 - `npm run test:breakages` counts as heavy here. `npm test` and lint don't.
 - Run hidden or headless, and stop only the programs you started.

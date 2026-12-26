@@ -27,6 +27,9 @@ repositories. Replace a part with what was seen here once it has been done here.
   an old title or description; Linear's own description history has the description.
 - **`unless` is full on `UpdateIssue`** (8 of 8). One more argument that should ask
   means taking the tool out of `everyday`.
+- **A template can set a delegated agent, a team and an assignee**, by Linear's page on
+  templates, so `template` asks on both tools. That page also says a team's default
+  template isn't applied through the API unless it is asked for.
 - **An agent inside Linear starts on a mention or an assignment**, by Linear's page.
   In a test, use a made-up id for `delegate`, and never that agent's.
 - **Real calls without the app:** `coordinator-2` holds a round's sign-in and has a
@@ -80,6 +83,9 @@ The table is in REFERENCE.md, "Which tools belong in it". What the two add-ons a
   go by the description or the service's own hints. Jira missed three arguments.
 - Look for an argument that turns adding into replacing, that changes who can see
   the result, or that takes anything at all. Those go in `unless`.
+- **Look for an argument that does the work of one that asks.** QA found that
+  `CreateIssue` ran with `template`, which can set the `delegate` that asks. When two
+  tools share an argument, decide it the same way for both, or write down why not.
 - `unless` sees which arguments are given, not their values. If one tool does several
   things by an `action` value, it can't ask for one of them alone. Say so to
   `coordinator-2`, and don't work round it.
@@ -94,7 +100,7 @@ The table is in REFERENCE.md, "Which tools belong in it". What the two add-ons a
   asks" sentence that promised more than the manifest did.
 - Use the words the service's own screens use. Name no button nobody has seen.
 - It has to say: what runs without asking and what still asks; what can be lost for
-  good; that text other people write reaches the agents; that guests on a floor act
+  good; that text other people write reaches the agents; that people can be notified, and by what; that guests on a floor act
   as the person who signed in; that the service can change its tools; and that it is
   not made or endorsed by the service.
 
@@ -123,7 +129,7 @@ because the tests came from the same documents as the code.
    service and by whom. `scripts/make-submission.sh` makes one.
 4. `appideas-qa` audits before a release.
 5. The public list takes a pull request. That is git, so it is the operator's to
-   allow, by name, each time. The Jira repository's `release-to-list` skill has the
+   allow, by name, each time. `change-and-release` has the
    steps.
 
 In the Jira repository, don't copy `addon/`, `docs/jira-tools-design.md` or the

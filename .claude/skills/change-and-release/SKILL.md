@@ -5,8 +5,8 @@ description: Change the Linear add-on after it was submitted, and take it to the
 
 # Changing and releasing the Linear add-on
 
-The change, the checks and the sending were done six times on 2026-12-26. **The
-listing has not been done for Linear**: that part is Jira's experience.
+The change, the checks and the sending were done six times on 2026-12-26. The
+listing was done once, the same day: pull request 8.
 
 ## May it change?
 
@@ -26,8 +26,9 @@ listing has not been done for Linear**: that part is Jira's experience.
 | The version | `addon/addon.json`, `package.json`, and two places in `package-lock.json` |
 | Anything in `addon/` | A row in the results table of `docs/testing.md`, and State in `CLAUDE.md` |
 
-`UpdateIssue` has no room left in `unless` (8 of 8), `CreateIssue` has two. A README sentence says only what
-was seen, or what Linear's own page says. `appideas-designer` reads its wording.
+`UpdateIssue` has no room left in `unless` (8 of 8), `CreateIssue` has two. A README
+sentence says only what was seen, or what Linear's own page says. `appideas-designer`
+reads a changed one: send it the old and new words **before** packing.
 
 ## The checks, in order
 
@@ -53,6 +54,23 @@ sh scripts/make-submission.sh <the next number>
 - The script validates, packs and checks with the list's tools, in a fresh copy. It
   refuses a number already used, and a version already listed.
 
+## A QA round
+
+Done once, on 2026-12-26: three findings, closed in about fifteen minutes.
+
+1. QA's message names a report in QA's own repository, which is read-only here. Read it
+   whole. Its evidence folder has the raw output of each check.
+2. Read the page or the tool list a finding rests on before agreeing or not.
+3. Fix it, with a test and a breakage for each fix. Send README words to the designer at
+   once, and write the report while waiting.
+4. QA measures the working tree, sometimes before you say it is ready. Poll before a long
+   wait, and leave `addon/`, `scripts/` and `test/` still once the fixes are in.
+5. The report is `docs/qa-audit-<date>.md`; the one of 2026-12-26 is the pattern. Mark
+   each figure QA's or your own, and put in only what was measured. It is public: no
+   private paths, message numbers or names of people.
+6. One message to QA when the report and the archive's sum are both ready. Then send the
+   new submission to the list's review.
+
 ## When Linear changes its tools
 
 The sign, for a person, is an add-on that says it isn't answering, or a daily tool
@@ -76,11 +94,16 @@ After a pass, touch nothing in `addon/`: QA and the list compare the archive's s
 1. QA (`appideas-qa`) audits the exact archive. Give it the sum.
 2. **The operator allows the git steps by name, for this release, in this session.**
    A yes relayed on the channel is not enough. They merge; an agent never does.
-3. Follow `release-to-list` in the Jira repository's `.claude/skills/`. For Linear only
-   `add-ons/linear/` and `index.json` may differ. Start from the public list's `main`,
-   not `develop`.
+3. Follow `release-to-list` in the Trello repository's `.claude/skills/`: a new clone of
+   the fork in `/tmp`, a branch from the public list's `main` of that moment (not
+   `develop`, and not the fork's `main`), pack, commit, `check --base`, push, open.
+   Only `add-ons/linear/` and `index.json` may differ. Pull request 8 is the pattern.
 4. The archive in the commit must have the sum that QA measured.
+5. When several add-ons are listed together, QA gives the turns. The operator's yes can
+   come before the turn: hold it, and branch and pack only when the turn comes.
+6. A yes typed in this window covers the steps it names, once.
+7. GitHub runs `check`, then `judge`. Until both pass, the pull request reads as blocked.
 
-Afterwards: read the listed archive's sum back; update State in `CLAUDE.md`, "A draft"
+Afterwards: read the listed archive's sum back; update State in `CLAUDE.md`, the version
 in the root `README.md`, and `docs/testing.md`; tell the operator that the test items
 in `docs/testing.md` can be deleted, which they do by hand.
