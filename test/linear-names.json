@@ -1,0 +1,51 @@
+{
+  "about": "Names only, held on 2026-12-26 to the tool list Linear's server answered with that day (136 tools): the tools the add-on may name, and what was decided for every argument of each tool that may run without asking. 'asks' belongs in the manifest's unless; 'runs' was read and may run without asking. 'everyday': false means the whole tool asks at every call, so its arguments are not listed.",
+  "tools": [
+    { "name": "GetCurrentUser" },
+    { "name": "SearchEntities" },
+    { "name": "RetrieveEntities" },
+    { "name": "DescribeEntityTypes" },
+    { "name": "QueryIssueActivity" },
+    { "name": "ListIssues" },
+    { "name": "ListIssueLabels" },
+    { "name": "ListTeams" },
+    { "name": "ListUsers" },
+    { "name": "ListCycles" },
+    { "name": "ListProjects" },
+    { "name": "ListDocuments" },
+    { "name": "ExtractImages" },
+    { "name": "ReadFile" },
+    {
+      "name": "CreateIssue",
+      "writes": true,
+      "required": ["title"],
+      "asks": ["sharedWith", "delegate", "releases", "customerRequest", "synced"],
+      "why": "sharedWith: changes who can see the issue. delegate: hands the issue to an agent of the workspace, which starts work of its own. releases, customerRequest: change records other than the issue. synced: the server does not say what it does; by its name, it copies the issue outside Linear. assignee and a mention in the description run, and can start an agent inside Linear: the README says so.",
+      "runs": ["title", "description", "team", "priority", "estimate", "dueDate", "project", "milestone", "cycle", "links", "parent", "labels", "relationships", "state", "assignee", "subscribers", "template", "formFieldValues", "slaBreachDate", "slaType"]
+    },
+    {
+      "name": "UpdateIssue",
+      "writes": true,
+      "required": ["issue"],
+      "asks": ["sharedWith", "delegate", "releases", "team", "template", "snoozedUntil", "shouldSyncSlackThread", "shouldUnsyncSlackThread"],
+      "why": "sharedWith, delegate, releases: as for CreateIssue. template: one call can replace several things at once. snoozedUntil: hides an issue from triage. team: a move to another team changes who can see the issue, and Linear says undoing it may not bring back labels, subscribers, estimates or access. shouldSyncSlackThread, shouldUnsyncSlackThread: start or stop copying comments to Slack.",
+      "runs": ["issue", "title", "description", "priority", "estimate", "dueDate", "project", "milestone", "cycle", "links", "parent", "labels", "issueRelations", "state", "assignee", "subscribers", "slaBreachDate", "slaType"]
+    },
+    {
+      "name": "PostComment",
+      "writes": true,
+      "required": ["target", "body"],
+      "asks": ["addToReview"],
+      "why": "addToReview: adds to a pull request's review, which is published when the review is submitted. target can also name a pull request, whose comments appear on GitHub; every call gives target and the manifest cannot see its value, so the README says it.",
+      "runs": ["target", "body"]
+    },
+    { "name": "EditComment", "writes": true, "everyday": false },
+    { "name": "CreateIssueLabel", "writes": true, "everyday": false },
+    { "name": "CreateDocument", "writes": true, "everyday": false },
+    { "name": "UpdateDocument", "writes": true, "everyday": false },
+    { "name": "CreateProject", "writes": true, "everyday": false },
+    { "name": "UpdateProject", "writes": true, "everyday": false },
+    { "name": "CreateProjectMilestone", "writes": true, "everyday": false },
+    { "name": "UpdateProjectMilestone", "writes": true, "everyday": false }
+  ]
+}

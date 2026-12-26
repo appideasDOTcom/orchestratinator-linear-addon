@@ -5,9 +5,32 @@ description: Plan the Linear add-on and take it to a release. Covers deciding be
 
 # Planning the add-on
 
-**None of this has been done for Linear.** It is what the Jira and Trello add-ons
-learned on 2026-12-24 and 25, read in their repositories. Replace a part with what
-was seen here once it has been done here.
+Parts 1 to 4 were done for Linear on 2026-12-26 (`docs/design.md`,
+`test/linear-names.json`, `docs/testing.md`). What was not in the older add-ons'
+notes: public tool lists were all out of date, and a new relation between two issues
+replaces the old one, which only a call showed. The rest is
+what the Jira and Trello add-ons learned on 2026-12-24 and 25, read in their
+repositories. Replace a part with what was seen here once it has been done here.
+
+## Linear's server, as it was on 2026-12-26
+
+- **136 tools, and no document that lists them.** Hold `test/check-names.mjs` to a
+  fresh answer before each version. A renamed argument in `unless` makes the tool ask
+  at every call (`orchestratinator-add-ons` read it in the app's code).
+- **Writes take UUIDs**, not `APP-2`. Reads take either. A team can be given by `key`.
+- **A filter's words start with `$`**, as in `{"title": {"$contains": "…"}}`. Agents
+  get it wrong once and the refusal puts them right.
+- **`UpdateIssue` adds and removes** labels, subscribers and links. A relation
+  replaces the one the same two issues had.
+- **An id that isn't there is an empty list**, not an error. The activity never shows
+  an old title or description; Linear's own description history has the description.
+- **`unless` is full on `UpdateIssue`** (8 of 8). One more argument that should ask
+  means taking the tool out of `everyday`.
+- **An agent inside Linear starts on a mention or an assignment**, by Linear's page.
+  In a test, use a made-up id for `delegate`, and never that agent's.
+- **Real calls without the app:** `coordinator-2` holds a round's sign-in and has a
+  script that makes one call at a time, about five seconds each. Ask for it. Split a
+  long run in parts, and first read whether the team copies to Slack or GitHub.
 
 ## 1. Sign-in or connector, before any code
 

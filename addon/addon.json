@@ -1,0 +1,74 @@
+{
+  "manifest_version": 1,
+  "id": "linear",
+  "name": "Linear",
+  "version": "1.2.0",
+  "description": "Lets your agents do the work in your Linear issues, and file, comment on and update them, with Linear's own tools.",
+  "author": {
+    "name": "APP(ideas)",
+    "url": "https://appideas.com"
+  },
+  "license": "MIT",
+  "icon": "icon.svg",
+  "sites": [
+    "linear.app"
+  ],
+  "shared_floors": false,
+  "server": {
+    "type": "remote",
+    "url": "https://mcp.linear.app/mcp",
+    "scopes": [
+      "read",
+      "write"
+    ],
+    "tools": [
+      "GetCurrentUser",
+      "SearchEntities",
+      "RetrieveEntities",
+      "DescribeEntityTypes",
+      "QueryIssueActivity",
+      "ListIssues",
+      "ListIssueLabels",
+      "ListTeams",
+      "ListUsers",
+      "ListCycles",
+      "ListProjects",
+      "ListDocuments",
+      "ExtractImages",
+      "ReadFile",
+      "CreateIssue",
+      "UpdateIssue",
+      "PostComment",
+      "EditComment",
+      "CreateIssueLabel",
+      "CreateDocument",
+      "UpdateDocument",
+      "CreateProject",
+      "UpdateProject",
+      "CreateProjectMilestone",
+      "UpdateProjectMilestone"
+    ],
+    "everyday": [
+      "GetCurrentUser",
+      "SearchEntities",
+      "RetrieveEntities",
+      "DescribeEntityTypes",
+      "QueryIssueActivity",
+      "ListIssues",
+      "ListIssueLabels",
+      "ListTeams",
+      "ListUsers",
+      "ListCycles",
+      "ListProjects",
+      "ListDocuments",
+      "ExtractImages",
+      "ReadFile",
+      { "tool": "CreateIssue", "unless": ["sharedWith", "delegate", "releases", "customerRequest", "synced"] },
+      { "tool": "UpdateIssue", "unless": ["sharedWith", "delegate", "releases", "team", "template", "snoozedUntil", "shouldSyncSlackThread", "shouldUnsyncSlackThread"] },
+      { "tool": "PostComment", "unless": ["addToReview"] }
+    ]
+  },
+  "compatibility": {
+    "orchestratinator": ">=0.20.0"
+  }
+}

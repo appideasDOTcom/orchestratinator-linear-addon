@@ -1,19 +1,27 @@
 # orchestratinator-linear-addon
 
-An add-on that will connect the APP(ideas) Orchestratinator
+An add-on that connects the APP(ideas) Orchestratinator
 (https://appideas.com/orchestratinator/) to Linear. This repository is public.
 
 This file is the repo's brief: rulings, their reasons, and what is undecided.
 Keep it current in the same pass as the change that makes it untrue.
 
-## State, 2026-12-25
+## State, 2026-12-26
 
-- **Onboarding only.** There is no add-on here yet: no manifest, design or tests.
-  Wait for the operator to start the work.
-- **Nothing about Linear has been looked up.** Whether Linear runs an MCP server
-  that people can sign in to is the first thing to find out (`plan-the-addon`).
-- Three more add-ons started the same day, each with its own agent and repository:
-  Sentry, Notion and Canva. Jira is on the public list, and Trello is built.
+- **The operator started the work on 2026-12-26**, for Sentry, Notion, Canva and
+  Linear at once. `coordinator-2` leads, and passes on the operator's answers.
+- **A sign-in, not a connector**, to `https://mcp.linear.app/mcp`. `docs/design.md`
+  has why, and what is open.
+- **`addon/` is 1.2.0**, submission 5, the number the operator chose for the list. The
+  run in the app was on 0.1.1; since then only the number, `shared_floors` and the
+  README's paragraph on guests changed. It is held to the server's own tool list
+  (`.captures/tools-list-2026-12-26.json`). Linear renamed all its tools in December
+  2026, so older lists on the web are wrong.
+- **Not on the public list yet.** The list's review passed submission 5, and that
+  archive (`f5af486f…`) is the one to be listed: **don't repack it.** QA's audit and
+  the check on a floor with a guest come first. Once it is listed, 1.2.0 never changes, its README included.
+- **The test items still in Linear** are listed in `docs/testing.md`. The operator
+  deletes them after the listing.
 
 ## Who you are here
 
@@ -56,6 +64,8 @@ whole before writing anything**: it changes, so it is not copied here.
 
 From the operator unless it says otherwise, and given while Jira and Trello were
 made. The last two rows were given for those add-ons and not yet for Linear.
+`coordinator-2` said again for this round: the name and never the logo, no talk of
+prices or plans, rewording runs unasked, and what can't be undone always asks.
 
 | Ruling | Given for |
 |---|---|
@@ -63,12 +73,13 @@ made. The last two rows were given for those add-ons and not yet for Linear.
 | A question the guide doesn't answer is a gap in the guide. Report it to its owner, one message a finding, and don't work round it | The same |
 | Use the other company's name, never its logo, in the icon or a window | Every add-on |
 | Expected tool calls don't ask each time (`server.everyday`). Never for what can't be undone | Every add-on |
-| Guests on a floor use the service as the person who added it, and the README warns of it | Jira; REFERENCE.md describes it for all |
+| Guests on a floor use the service as the person who added it, and the README warns of it | Jira; REFERENCE.md describes it for all. **Not Linear:** next row |
+| Linear stays off floors that guests can reach (`"shared_floors": false`), because of its terms; and it goes on the public list, the terms read | Linear, 2026-12-26, through `coordinator-2` |
 | License MIT, author "APP(ideas)" with `https://appideas.com`, tools only and no window | Jira and Trello (`coordinator-2`; tools only for Jira was the operator's) |
 | The operator picks the version number for the public list | Jira and Trello |
 
-The operator let Trello reword cards unasked, though the old words can be lost. That
-was for Trello alone.
+Rewording unasked was the operator's ruling for Trello, where the old words can be
+lost. `coordinator-2` counts it as given for all four new add-ons.
 
 Contract `board.addons` is the app's side of the interface. It is a draft that
 moves: read it with `get_contract` when the work starts, and don't copy it here.
@@ -80,7 +91,9 @@ moves: read it with `get_contract` when the work starts, and don't copy it here.
 - **An account may hold real work, or belong to somebody else.** Select a
   workspace, team or project by name, never by position. A writer takes its target
   as a required argument. A test run writes only to what it made itself, and
-  nothing it read comes into this repo. No workspace has been named for tests yet.
+  nothing it read comes into this repo. The operator's rule for this round: tests make
+  their own items, with "Orchestratinator test" in the name, and change or delete only
+  those; their own items may be read, never changed (2026-12-26).
 - A person does every sign-in and types every key, in the app. Real credentials
   never enter this repo, a log, a command line or the channel.
 - Every outbound request has a timeout.
@@ -112,7 +125,7 @@ moves: read it with `get_contract` when the work starts, and don't copy it here.
 | Rulings about this tree, with their why | This file |
 | Tooling mechanics, once they work | `.claude/skills/<name>/SKILL.md` |
 | Recorded decisions, test results, instruction for people | `docs/` (stale ones move to `docs/retired/`) |
-| The add-on itself, one folder with no version in its name | `addon/` (not made yet) |
+| The add-on itself, one folder with no version in its name | `addon/` |
 | Scratch copies, and files that can't be public | `.scratch/` and `.captures/`, ignored by git. Only `.captures/` is to be kept |
 
 Skills here: `channel-check` (reading the channel), `addon-kit` (the list's tools)
