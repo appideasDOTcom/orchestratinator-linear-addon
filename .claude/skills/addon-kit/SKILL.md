@@ -6,7 +6,10 @@ description: Run the public add-ons list's own tools (validate, pack, check, cal
 # The list's tools
 
 `validate`, `pack` and `check` were run from this repo on 2026-12-25, on the Trello
-add-on and on the list's template. `call` was not.
+add-on and on the list's template, and on this add-on on 2026-12-26. `call` was not,
+and Linear has no program for it to start. **To make a pack to send, run
+`scripts/make-submission.sh`** (`change-and-release`): it does the copy and the three
+tools below by itself.
 
 ## Node 24 first
 
@@ -19,14 +22,19 @@ N24=$(ls -d "$HOME"/.nvm/versions/node/v24.*/bin | tail -1); export PATH="$N24:$
 
 ## A copy to work in
 
-The add-ons repository is read-only for this agent. From this repo's root, with it
-checked out beside this one:
+The add-ons repository is read-only for this agent, and **its checkout may be on
+`develop`, which can be older than the public `main`**. On 2026-12-26 `develop` refused
+this add-on with "shared_floors is not a field of manifest_version 1.", and `main`
+passed it. So take `main`, without switching the checkout. From this repo's root:
 
 ```sh
-mkdir -p .scratch
-rsync -a --delete --exclude .git ../orchestratinator-add-ons/ .scratch/orchestratinator-add-ons/
-cd .scratch/orchestratinator-add-ons
+rm -rf .scratch/list-main && mkdir -p .scratch/list-main
+git -C ../orchestratinator-add-ons archive origin/main | tar x -C .scratch/list-main
+cd .scratch/list-main
 ```
+
+`origin/main` is as new as that checkout's last fetch. Compare it with the public page
+when a field is refused.
 
 Without it, clone https://github.com/appideasDOTcom/orchestratinator-add-ons. Copy
 again before each use, since the tools change. `cd` carries over to the next

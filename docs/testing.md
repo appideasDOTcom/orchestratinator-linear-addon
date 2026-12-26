@@ -68,7 +68,9 @@ sent every call, its arguments and every prompt.
 | 21 | An agent that had seen none of it found the issue by its title, read it and its activity, and did the job. No Linear call asked. It left the status alone and asked whether to mark the issue done |
 
 Versions 0.1.2 and 1.2.0 differ from it in the number, `shared_floors` and the README's words on guests.
-That agents on a floor with guests lose the tools has not been seen here.
+That agents on a floor with a guest don't get Linear's tools was then checked in the
+app with a real sign-in, and passed (relayed by `coordinator-2` on 2026-12-26; the
+calls were not sent here).
 
 ## Test items still in the workspace
 

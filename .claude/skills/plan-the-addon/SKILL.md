@@ -1,12 +1,13 @@
 ---
 name: plan-the-addon
-description: Plan the Linear add-on and take it to a release. Covers deciding between a sign-in and a connector before any code, getting the service's tool list, choosing which tools run without asking, the README, the run on a real account and the hand-over. Use when the work on the add-on starts, and before deciding anything about its tools or settings.
+description: How the Linear add-on was planned, and how Linear's server behaves. Covers deciding between a sign-in and a connector before any code, getting the service's tool list, choosing which tools run without asking, the README, the run on a real account and the hand-over. Use before deciding anything about its tools or settings, before a real call to Linear, and as a guide for a new add-on. For a change to the finished add-on, use change-and-release.
 ---
 
 # Planning the add-on
 
-Parts 1 to 4 were done for Linear on 2026-12-26 (`docs/design.md`,
-`test/linear-names.json`, `docs/testing.md`). What was not in the older add-ons'
+Parts 1 to 5 and the sending in part 6 were done for Linear on 2026-12-26
+(`docs/design.md`, `test/linear-names.json`, `docs/testing.md`). To change what is
+finished, use `change-and-release`. What was not in the older add-ons'
 notes: public tool lists were all out of date, and a new relation between two issues
 replaces the old one, which only a call showed. The rest is
 what the Jira and Trello add-ons learned on 2026-12-24 and 25, read in their
@@ -31,6 +32,12 @@ repositories. Replace a part with what was seen here once it has been done here.
 - **Real calls without the app:** `coordinator-2` holds a round's sign-in and has a
   script that makes one call at a time, about five seconds each. Ask for it. Split a
   long run in parts, and first read whether the team copies to Slack or GitHub.
+- **Never open, copy or print the file that holds a round's sign-ins**, and never
+  start or end a sign-in yourself. One holder at a time: a second program using it
+  can end the sign-in for everybody. If the call is refused, send `coordinator-2` the
+  calls to make.
+- **Spend nothing.** No AI or paid credit, invitation, sharing or message to a real
+  person without the operator's yes.
 
 ## 1. Sign-in or connector, before any code
 
@@ -78,8 +85,8 @@ The table is in REFERENCE.md, "Which tools belong in it". What the two add-ons a
   `coordinator-2`, and don't work round it.
 - See on the real service whether an old value can be found again.
 - Write a decision for each argument in a file, and hold the manifest to it with a
-  test. The pattern is `test/trello-names.json`, `test/check-names.mjs` and
-  `test/manifest.test.mjs` in the Trello repository.
+  test. Here: `test/linear-names.json`, `test/check-names.mjs` and
+  `test/manifest.test.mjs`.
 
 ## 4. The README
 
@@ -113,8 +120,7 @@ because the tests came from the same documents as the code.
 2. Run this repo's tests, then the list's tools (`addon-kit`).
 3. Send a numbered, whole submission with `send_file` to `orchestratinator-add-ons`
    and `coordinator-2`: both sha256 sums, what changed, and what was seen on the real
-   service and by whom. The Trello repository's `scripts/make-submission.sh` makes
-   one.
+   service and by whom. `scripts/make-submission.sh` makes one.
 4. `appideas-qa` audits before a release.
 5. The public list takes a pull request. That is git, so it is the operator's to
    allow, by name, each time. The Jira repository's `release-to-list` skill has the

@@ -86,5 +86,7 @@ real workspace that touches only what it made (`docs/testing.md`).
 
 ## Settled
 
-License MIT, author "APP(ideas)", name "Linear", an icon of our own from
-`appideas-designer`, tools only. The operator picks the version for the list.
+Name "Linear", an icon of our own from `appideas-designer`, tools only, version 1.2.0
+(the operator's number). License MIT and author "APP(ideas)" were carried over from
+Jira and Trello, and `coordinator-2` kept them on that precedent (2026-12-26). It is
+not the operator's own word for Linear: they were told, and can still say otherwise.

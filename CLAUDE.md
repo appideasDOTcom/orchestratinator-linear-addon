@@ -17,9 +17,12 @@ Keep it current in the same pass as the change that makes it untrue.
   README's paragraph on guests changed. It is held to the server's own tool list
   (`.captures/tools-list-2026-12-26.json`). Linear renamed all its tools in December
   2026, so older lists on the web are wrong.
-- **Not on the public list yet.** The list's review passed submission 5, and that
-  archive (`f5af486f…`) is the one to be listed: **don't repack it.** QA's audit and
-  the check on a floor with a guest come first. Once it is listed, 1.2.0 never changes, its README included.
+- **Ready for QA, and not on the public list yet.** The list's review passed
+  submission 5, and that archive (`f5af486f…`) is the one to be listed: **don't repack
+  it, and change nothing in `addon/` unless QA asks.** QA comes first, then the
+  operator's go for the pull request (`change-and-release`). Once listed, 1.2.0 never changes, its README
+  included.
+- **The round's sign-in to Linear is ended.** Another real call needs a new one.
 - **The test items still in Linear** are listed in `docs/testing.md`. The operator
   deletes them after the listing.
 
@@ -63,7 +66,8 @@ whole before writing anything**: it changes, so it is not copied here.
 ## Rulings
 
 From the operator unless it says otherwise, and given while Jira and Trello were
-made. The last two rows were given for those add-ons and not yet for Linear.
+made. For Linear, `coordinator-2` kept the license and author row on their precedent, and
+the operator picked 1.2.0.
 `coordinator-2` said again for this round: the name and never the logo, no talk of
 prices or plans, rewording runs unasked, and what can't be undone always asks.
 
@@ -94,7 +98,10 @@ moves: read it with `get_contract` when the work starts, and don't copy it here.
   nothing it read comes into this repo. The operator's rule for this round: tests make
   their own items, with "Orchestratinator test" in the name, and change or delete only
   those; their own items may be read, never changed (2026-12-26).
-- A person does every sign-in and types every key, in the app. Real credentials
+- No AI or paid credit is spent, nobody is invited or messaged, and nothing is shared
+  in a test without the operator's yes (2026-12-26).
+- A person does every sign-in and types every key, in the app. Never open or copy a
+  file that holds sign-ins. Real credentials
   never enter this repo, a log, a command line or the channel.
 - Every outbound request has a timeout.
 
@@ -128,6 +135,7 @@ moves: read it with `get_contract` when the work starts, and don't copy it here.
 | The add-on itself, one folder with no version in its name | `addon/` |
 | Scratch copies, and files that can't be public | `.scratch/` and `.captures/`, ignored by git. Only `.captures/` is to be kept |
 
-Skills here: `channel-check` (reading the channel), `addon-kit` (the list's tools)
-and `plan-the-addon` (sign-in or connector, then what the two add-ons before this
-one learned, up to release).
+Skills here: `change-and-release` (a QA finding, a change at Linear, the next
+submission, the listing), `channel-check` (the channel and the shared Mac), `addon-kit`
+(the list's tools) and `plan-the-addon` (how Linear's server behaves, and how the
+choices were made).
