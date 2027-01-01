@@ -27,6 +27,20 @@ The add-on has no program. Its behaviour is Linear's server and the app.
 
 Node 24, macOS.
 
+## Readings of Linear's tools
+
+Linear's server gives its list only to somebody who is signed in, and its public pages
+don't name the tools (2027-01-01). So its tools are read whenever somebody is signed in.
+
+When an agent works in the app on a floor that has this add-on signed in, its own session
+holds the server's tools: their names, and their arguments once each is loaded. Write the
+names and arguments in the form of a `tools/list` answer, in a file outside this repository,
+and give it to `test/check-names.mjs` as the last list. That is a reading with no new sign-in.
+
+| Date | How | Seen |
+|---|---|---|
+| 2026-12-26 | The server's list, signed in | 25 of 25, arguments too |
+
 ## Seen on real Linear, 2026-12-26
 
 Direct calls to Linear's server as a signed-in client, by this repository's agent,
