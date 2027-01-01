@@ -77,7 +77,7 @@ calls were not sent here).
 
 ## Test items still in the workspace
 
-For its owner to delete by hand once 1.2.0 is listed. A deleted issue stays under
+For its owner to delete by hand: 1.2.0 is listed since 2026-12-26. A deleted issue stays under
 Recently deleted issues for 30 days.
 
 | Item | From |

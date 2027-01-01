@@ -2,7 +2,7 @@
 
 An add-on that gives the agents on an [Orchestratinator](https://appideas.com/orchestratinator/) board tools for Linear: find and read issues, do the work an issue describes, file issues, comment on them and update them.
 
-**A draft.** It is not on the public list yet. It was run in the app on a real workspace on 2026-12-26 (`docs/testing.md`).
+**Version 1.2.0 is on the public list** since 2026-12-26. Version 0.1.1 was run in the app on a real workspace on 2026-12-26 (`docs/testing.md`).
 
 It is not made or endorsed by Linear. Linear is a trademark of Linear Orbit.
 
